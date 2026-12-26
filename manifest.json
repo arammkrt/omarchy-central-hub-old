@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "id": "io.github.arammkrt.central-hub",
+  "id": "arammkrt.omarchy-central-hub",
   "name": "Omarchy Central Hub",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "author": "arammkrt",
   "license": "MIT",
   "description": "Tap Super to see every open window and workspace, search apps and Omarchy commands, and drag windows where you want them. Works by mouse or keyboard and follows your theme.",

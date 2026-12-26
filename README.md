@@ -97,20 +97,20 @@ The setup opens by itself. Two switches there are on by default, and neither doe
 - **Open with Super** opens the hub with a tap of Super. If Super already does something else on your computer, the hub leaves it alone.
 - **Replace the Omarchy button** puts the hub's button in the top bar in place of Omarchy's.
 
-If you close the setup without saving, it comes back the next time you log in. To open it sooner, run `omarchy-shell shell toggle io.github.arammkrt.central-hub`.
+If you close the setup without saving, it comes back the next time you log in. To open it sooner, run `omarchy-shell shell toggle arammkrt.omarchy-central-hub`.
 
 There is nothing else to install: the hub only uses tools that come with Omarchy. Tested with Omarchy 4.6.3.
 
 ## Update
 
 ```sh
-omarchy plugin update io.github.arammkrt.central-hub
+omarchy plugin update arammkrt.omarchy-central-hub
 ```
 
 ## Remove
 
 ```sh
-omarchy plugin remove io.github.arammkrt.central-hub
+omarchy plugin remove arammkrt.omarchy-central-hub
 ```
 
 A moment later, Omarchy's own button is back in the top bar and the Super key is free again.

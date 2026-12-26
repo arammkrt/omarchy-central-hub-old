@@ -5,7 +5,7 @@ import "." as Local
 
 BarWidget {
     id: root
-    moduleName: "io.github.arammkrt.central-hub"
+    moduleName: "arammkrt.omarchy-central-hub"
     // Stays on the bar while hidden, because that is what keeps the plugin on.
     visible: Local.Preferences.setupDone && Local.Preferences.replaceMenuButton
     implicitWidth: button.implicitWidth
@@ -24,8 +24,8 @@ BarWidget {
                 root.bar.run("xdg-terminal-exec")
             } else {
                 if (!root.bar.shell || typeof root.bar.shell.toggle !== "function" ||
-                    !root.bar.shell.toggle("io.github.arammkrt.central-hub", "{}"))
-                    root.bar.run("omarchy-shell shell toggle io.github.arammkrt.central-hub")
+                    !root.bar.shell.toggle("arammkrt.omarchy-central-hub", "{}"))
+                    root.bar.run("omarchy-shell shell toggle arammkrt.omarchy-central-hub")
             }
         }
     }

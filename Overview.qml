@@ -672,7 +672,7 @@ Item {
 
     // Both switches change things outside the hub, so nothing here runs until
     // the first-launch setup is saved.
-    readonly property string pluginId: "io.github.arammkrt.central-hub"
+    readonly property string pluginId: "arammkrt.omarchy-central-hub"
     readonly property string superDescription: "Omarchy Central Hub overview"
     // Something else already uses a tap of Super, so the hub leaves it alone.
     property bool superTaken: false

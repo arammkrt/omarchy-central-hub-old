@@ -6,13 +6,13 @@ The plugin files sit at the top of the repository, where `omarchy plugin add` an
 
 ```sh
 ./check.sh &&
-  rsync -a --delete --exclude=.git --exclude=media --exclude='preview.*' ./ ~/.config/omarchy/plugins/io.github.arammkrt.central-hub/ &&
+  rsync -a --delete --exclude=.git --exclude=media --exclude='preview.*' ./ ~/.config/omarchy/plugins/arammkrt.omarchy-central-hub/ &&
   omarchy restart shell
 ```
 
 `check.sh` validates the plugin and parses its QML, Lua and JSON. It needs Omarchy, `qmlformat` from Qt 6, `luac` and Python 3. Set `QMLFORMAT` if `qmlformat` is somewhere else.
 
-Open the hub without the Super key with `omarchy-shell shell toggle io.github.arammkrt.central-hub`.
+Open the hub without the Super key with `omarchy-shell shell toggle arammkrt.omarchy-central-hub`.
 
 ## Settings file
 
