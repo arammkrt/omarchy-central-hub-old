@@ -22,13 +22,13 @@ Drag a window onto another workspace to move it there. Point at a window and cli
 
 ## Search everything
 
-Just start typing. Open windows come first, then apps, then Omarchy commands.
+Just start typing to find open windows, apps and Omarchy commands. Choosing an app opens it on the workspace you're on, even if it's already open somewhere else. Choosing a window takes you to it. A few apps only allow one window, and those show the one they have.
 
-![Typing a word and jumping to the matching window](media/search.gif)
+![Typing a word, then picking an open window to jump to it](media/search.gif)
 
 ## Open apps where you want them
 
-Click an app to switch to it, or to start it if it isn't running. Drag it onto a workspace to open it there while you stay where you are.
+Click an app to open it here. Drag it onto a workspace to open it there while you stay where you are.
 
 ![Dragging an app from the grid onto a workspace](media/apps.gif)
 

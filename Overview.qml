@@ -459,7 +459,13 @@ Item {
         return rows
     }
     property int revision: 0
+    // Closing changes the focused window, which would run the search again and
+    // stall the zoom. Keep the last results until the hub is gone.
+    readonly property bool closing: !opened && mounted
+    property var lastResults: []
+    onResultsChanged: if (!closing) lastResults = results
     readonly property var results: {
+        if (closing) return lastResults
         let generation = revision
         if (!library) return []
         let query = search.text.trim().toLowerCase()
@@ -479,16 +485,17 @@ Item {
     // Browsing uses the grid. A query uses one list grouped by result type.
     readonly property bool searching: !!search.text.trim()
     readonly property Item resultsView: searching ? resultList : previewOpen ? previewArea : grid
-    // Prefer a name that starts with the query, then a word that does. Ties
-    // keep the list order, so open windows win over apps and commands.
+    // Prefer a name that starts with the query, then a word that does. An app
+    // wins a tie, so its open windows never keep Enter from starting it.
     function bestResult() {
         const query = search.text.trim().toLowerCase()
         let best = 0
-        let bestRank = 3
+        let bestRank = Infinity
         for (let index = 0; index < results.length && bestRank > 0; index++) {
-            const names = [results[index].name, results[index].appId].filter(Boolean).map(name => name.toLowerCase())
-            const rank = names.some(name => name.startsWith(query)) ? 0 :
-                names.some(name => name.split(/[^\p{L}\p{N}]+/u).some(word => word.startsWith(query))) ? 1 : 2
+            const name = (results[index].name || "").toLowerCase()
+            const match = name.startsWith(query) ? 0 :
+                name.split(/[^\p{L}\p{N}]+/u).some(word => word.startsWith(query)) ? 1 : 2
+            const rank = match * 2 + (results[index].kind === "app" ? 0 : 1)
             if (rank < bestRank) {
                 best = index
                 bestRank = rank
@@ -756,6 +763,7 @@ Item {
     }
 
     function open(payload) {
+        launchPending()
         // Read this before the overview takes focus from the window.
         openedFrom = Hyprland.activeToplevel ? Hyprland.activeToplevel.address : ""
         hoveredPreview = ""
@@ -822,6 +830,14 @@ Item {
     // Dispatch only after the layer unmaps so Hyprland's focus restoration
     // cannot override the selected window. Reopening cancels pending focus.
     property string pendingFocus: ""
+    // An app starting up takes frames from the closing zoom, so it starts
+    // right after. Reopening before then starts it at once.
+    property var pendingLaunch: null
+    function launchPending() {
+        const app = pendingLaunch
+        pendingLaunch = null
+        if (app) library.launch(app.id, app.name)
+    }
     onMountedChanged: {
         if (!mounted) {
             zoomPreview = null
@@ -837,6 +853,7 @@ Item {
                 if (!root.opened) Util.execArgv(["omarchy-menu", "summon", route])
             })
         }
+        if (!mounted) Qt.callLater(launchPending)
         if (!mounted && pendingFocus) {
             const action = pendingFocus
             pendingFocus = ""
@@ -865,26 +882,22 @@ Item {
             }
             return
         }
-        // Resolve before closing, which clears the live window model.
-        let target = row
+        // An app always starts, even with a window open elsewhere. Only a
+        // window row goes to that window.
         if (!row.win) {
-            let matches = windows.filter(w => w.desktopId === row.desktopId || w.appId === row.desktopId)
-            target = matches.find(w => w.ws === activeId) || matches[0]
-        }
-        if (!target) {
+            pendingLaunch = row.desktopId ? {id: row.desktopId, name: row.name} : null
             close()
-            if (row.desktopId) library.launch(row.desktopId, row.name)
             return
         }
 
         // Focus the exact client across workspaces after releasing the overlay.
-        let address = String(target.address || "").replace(/^0x/i, "")
+        let address = String(row.address || "").replace(/^0x/i, "")
         if (!/^[0-9a-f]+$/i.test(address)) {
             close()
-            if (target.win) target.win.activate()
+            if (row.win) row.win.activate()
             return
         }
-        zoomId = target.ws
+        zoomId = row.ws
         // Focus alone leaves a floating window beneath the ones covering it.
         const selector = 'window = "address:0x' + address + '"'
         pendingFocus = 'function() hl.dispatch(hl.dsp.focus({ ' + selector + ' })) ' +
