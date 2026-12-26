@@ -6,7 +6,7 @@ Tap **Super** to see every window, workspace and app in one place. A plugin for 
 
 [Install](#install) · [Shortcuts](#shortcuts)
 
-<!-- Full demo video: its GitHub link goes here, alone on its own line. -->
+https://github.com/user-attachments/assets/57d3bc7a-8970-4609-87ac-dc5a9eb9d013
 
 ## See every window
 
