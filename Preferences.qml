@@ -26,7 +26,7 @@ Core.Settings {
     // Tab shown on open: "preview", "apps" or "omarchy".
     property string startTab: "preview"
     // Preview slots: "fixed" are all equal, "dynamic" follow each window.
-    property string previewSizes: "fixed"
+    property string previewSizes: "dynamic"
     // Show a close button on the hovered window in Preview.
     property bool closeButtons: true
     // Off stops every animation in the hub, whatever Omarchy's own setting.
