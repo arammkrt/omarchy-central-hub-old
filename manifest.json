@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.arammkrt.central-hub",
+  "name": "Omarchy Central Hub",
+  "version": "1.0.0",
+  "author": "arammkrt",
+  "license": "MIT",
+  "description": "Tap Super to see every open window and workspace, search apps and Omarchy commands, and drag windows where you want them. Works by mouse or keyboard and follows your theme.",
+  "keepLoaded": true,
+  "kinds": [
+    "menu",
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "menu": "Overview.qml",
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Omarchy Central Hub",
+    "description": "Button that opens the hub",
+    "category": "Compositor",
+    "allowMultiple": false,
+    "defaultSection": "left"
+  }
+}
