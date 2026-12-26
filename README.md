@@ -70,7 +70,7 @@ Everything works without a mouse.
 
 The first launch lets you pick what you prefer. Everything can be changed later from the gear in the bottom right corner.
 
-![Choosing a layout on first launch](media/setup.gif)
+![Choosing a layout on first launch](media/first-launch.gif)
 
 | Setting | Choices |
 | --- | --- |
@@ -99,7 +99,7 @@ The setup opens by itself. Two switches there are on by default, and neither doe
 
 If you close the setup without saving, it comes back the next time you log in. To open it sooner, run `omarchy-shell shell toggle io.github.arammkrt.central-hub`.
 
-There is nothing else to install. Tested with Omarchy 4.6.3.
+There is nothing else to install: the hub only uses tools that come with Omarchy. Tested with Omarchy 4.6.3.
 
 ## Update
 
@@ -126,4 +126,4 @@ Changing the code? See [DEVELOPMENT.md](DEVELOPMENT.md).
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The top bar button is adapted from [Omarchy](https://github.com/omacom/omarchy), also MIT. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

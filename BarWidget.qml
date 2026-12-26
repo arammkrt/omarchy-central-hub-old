@@ -1,3 +1,4 @@
+// Adapted from Omarchy's menu button. See THIRD_PARTY_NOTICES.md.
 import QtQuick
 import qs.Ui
 import "." as Local
